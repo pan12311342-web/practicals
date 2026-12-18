@@ -1,0 +1,17 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
+EMBEDDING_MODEL=os.getenv('EMBEDDING_MODEL','intfloat/multilingual-e5-small')
+CHUNK_SIZE=int(os.getenv('CHUNK_SIZE','700'))
+CHUNK_OVERLAP=int(os.getenv('CHUNK_OVERLAP','100'))
+TOP_K=int(os.getenv('TOP_K','8'))
+RAG_K=int(os.getenv('RAG_K','4'))
+SIMILARITY_THRESHOLD=float(os.getenv('SIMILARITY_THRESHOLD','0.45'))
+CONTEXT_TOKEN_BUDGET=int(os.getenv('CONTEXT_TOKEN_BUDGET','1500'))
+LLM_MODEL=os.getenv('LLM_MODEL','gemini-2.5-flash')
+LLM_BASE_URL=os.getenv('LLM_BASE_URL','https://generativelanguage.googleapis.com/v1beta/openai/')
+LLM_API_KEY=os.getenv('GEMINI_API_KEY','')
+LLM_TEMPERATURE=float(os.getenv('LLM_TEMPERATURE','0.1'))
+LLM_TOP_P=float(os.getenv('LLM_TOP_P','0.9'))
+LLM_MAX_TOKENS=int(os.getenv('LLM_MAX_TOKENS','700'))
+LLM_TIMEOUT=float(os.getenv('LLM_TIMEOUT','30'))

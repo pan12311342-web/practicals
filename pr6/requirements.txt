@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+jinja2
+numpy
+sentence-transformers
+rank-bm25
+python-dotenv
+openai
+pydantic
