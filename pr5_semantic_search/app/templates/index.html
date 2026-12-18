@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>PR5 — Semantic Search</title>
+<style>
+body{font-family:Arial;max-width:1200px;margin:25px auto;padding:0 15px;background:#f4f4f4}
+.panel{background:white;padding:18px;border-radius:12px;margin-bottom:15px}
+input,select,button{padding:9px;margin:4px} input[type=text]{width:55%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.result{border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:8px}
+small{color:#666}
+</style>
+</head>
+<body>
+<div class="panel">
+<h1>Семантичний пошук — PR5</h1>
+<p>Модель: {{ model }} | Індекс: {% if ready %}готовий{% else %}відсутній{% endif %}</p>
+<input id="q" type="text" placeholder="Ваш запит">
+<label>top-k <input id="k" type="number" value="5" min="1" max="20"></label>
+<label>поріг <input id="t" type="number" value="0.45" step="0.01"></label>
+<br>
+<select id="category"><option value="">категорія</option><option>delivery</option><option>payment</option><option>product</option><option>support</option><option>internal</option></select>
+<select id="product"><option value="">товар</option><option>headphones</option><option>phone</option><option>charger</option><option>keyboard</option></select>
+<select id="audience"><option value="">аудиторія</option><option>customer</option><option>operator</option></select>
+<select id="status"><option value="">статус</option><option>current</option><option>archived</option></select>
+<button onclick="search()">Шукати</button>
+</div>
+<div class="grid">
+<div class="panel"><h2>Semantic search</h2><div id="semantic"></div></div>
+<div class="panel"><h2>Keyword / BM25</h2><div id="keyword"></div></div>
+</div>
+<script>
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));}
+function render(id,data,ms,semantic){
+ let el=document.getElementById(id); el.innerHTML=`<p>Час: ${ms} ms</p>`;
+ if(!data.length){el.innerHTML+='<p>Нічого не знайдено.</p>';return;}
+ data.forEach(x=>el.innerHTML+=`<div class="result"><b>${esc(x.metadata.title||x.source)}</b><br>
+ <small>score: ${Number(x.score).toFixed(4)} | ${esc(x.source)}</small>
+ <p>${esc(x.text)}</p><small>${esc(JSON.stringify(x.metadata))}</small></div>`);
+}
+async function search(){
+ const p=new URLSearchParams({q:q.value,top_k:k.value,threshold:t.value,category:category.value,product:product.value,audience:audience.value,status:status.value});
+ const r=await fetch('/api/search?'+p); const d=await r.json();
+ if(d.error){semantic.innerHTML=keyword.innerHTML='<p>'+esc(d.error)+'</p>';return;}
+ render('semantic',d.semantic,d.semantic_ms,true); render('keyword',d.keyword,d.keyword_ms,false);
+}
+</script>
+</body>
+</html>

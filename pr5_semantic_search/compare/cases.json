@@ -1,0 +1,58 @@
+[
+  {
+    "query": "Як повернути гроші за покупку?",
+    "expected": "returns.md"
+  },
+  {
+    "query": "OR-X2-BLK",
+    "expected": "phone_errors.md"
+  },
+  {
+    "query": "коли прийде посилка",
+    "expected": "delivery_current.md"
+  },
+  {
+    "query": "повернення коштів",
+    "expected": "returns.md"
+  },
+  {
+    "query": "How can I charge my headphones?",
+    "expected": "headphones_manual.md"
+  },
+  {
+    "query": "навушники зарядити",
+    "expected": "headphones_manual.md"
+  },
+  {
+    "query": "заряджання навушників",
+    "expected": "headphones_manual.md"
+  },
+  {
+    "query": "доставка 2-5 днів",
+    "expected": "delivery_archived.md"
+  },
+  {
+    "query": "працює підтримка у суботу",
+    "expected": "faq_support.md"
+  },
+  {
+    "query": "підключити блютуз навушників",
+    "expected": "headphones_connect.md"
+  },
+  {
+    "query": "запуск телефону wifi",
+    "expected": "phone_manual.md"
+  },
+  {
+    "query": "кредит на автомобіль",
+    "expected": null
+  },
+  {
+    "query": "пошкоджений кабель зарядного пристрою",
+    "expected": "charger_manual.md"
+  },
+  {
+    "query": "підключення клавіатури USB",
+    "expected": "keyboard_manual.md"
+  }
+]
